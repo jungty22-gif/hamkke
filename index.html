@@ -5,10 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>함께 읽기</title>
 <script>
-/* ▼▼▼ 작은따옴표 사이에 웹 앱 주소를 붙여 넣으세요 ▼▼▼ */
-var SCHOOL   = 'https://script.google.com/a/macros/wolgot.ms.kr/s/AKfycbwKt3e-JBxQC_DnlR9dk5-l3uUQt2L9rgdhKvO08DVPczl1RHStbtlfo868DCwsBuSV/exec';   /* 학생·교직원용 주소 */
-var GUARDIAN = 'https://script.google.com/macros/s/AKfycbwyAleKi-vsFNftz9S5rylrVw1QibgBPCYQGCqcISsIrJDXvfrwX6MHSUalAnS6fcnc/exec';   /* 보호자용 주소 */
-/* ▲▲▲ 여기까지만 고치면 됩니다 ▲▲▲ */
+var ENTRY = 'https://script.google.com/macros/s/AKfycbwyAleKi-vsFNftz9S5rylrVw1QibgBPCYQGCqcISsIrJDXvfrwX6MHSUalAnS6fcnc/exec';   /* 웹 앱 주소 (액세스 권한: 모든 사용자) */
 </script>
 <meta name="description" content="월곶중학교 책모임">
 <meta name="robots" content="noindex">
@@ -49,20 +46,20 @@ small{display:block;margin-top:18px;color:#c3cde0;font-size:15px}
 <path d="M256 306C226 272 166 264 108 280L72 398C138 378 212 384 256 420Z" transform="translate(0 14)" fill="#aebacd"/><path d="M256 306C226 272 166 264 108 280L72 398C138 378 212 384 256 420Z" transform="translate(0 7)" fill="#d3dbe7"/><path d="M256 306C226 272 166 264 108 280L72 398C138 378 212 384 256 420Z" fill="url(#l)"/><path d="M128 306C164 299 196 304 224 320M119 335C158 327 193 332 224 349M110 364C152 355 190 360 224 378" stroke="#7f9fb0" stroke-width="7" stroke-linecap="round" fill="none"/></g><path d="M128 306C164 299 196 304 224 320M119 335C158 327 193 332 224 349M110 364C152 355 190 360 224 378" stroke="#7f9fb0" stroke-width="7" stroke-linecap="round" fill="none"/>
 <path d="M256 306C260 270 292 248 340 252C346 288 356 322 374 354C322 352 276 376 256 420Z" fill="url(#t)"/><path d="M340 252C346 288 356 322 374 354C322 352 276 376 256 420" fill="none" stroke="#d8cba4" stroke-width="2"/></svg>
 <h1>함께 읽기는<br>힘이 세다</h1><p>월곶중학교 책모임</p></div>
-<div id="pick"><button data-k="school">학생·교직원으로 들어가기</button><button class="o" data-k="guardian">보호자로 들어가기</button><small id="msg" role="status">학생과 교직원은 학교 구글 계정으로, 보호자는 초대 코드로 들어옵니다.</small></div>
-<div id="go" hidden><p id="gotext" role="status"></p><button class="t" id="change">다른 방법으로 들어가기</button></div>
+<div id="pick"><button data-k="entry">들어가기</button><small id="msg" role="status">학교에서 받은 초대 코드로 들어옵니다.</small></div>
+<div id="go" hidden><p id="gotext" role="status"></p><button class="t" id="change">멈추기</button></div>
 </main>
 <script>
-var U={school:SCHOOL.trim(),guardian:GUARDIAN.trim()},N={school:'학생·교직원',guardian:'보호자'},timer,$=function(i){return document.getElementById(i)};
+var U={entry:ENTRY.trim()},timer,$=function(i){return document.getElementById(i)};
 function save(k){try{k?localStorage.setItem('hamkke-who',k):localStorage.removeItem('hamkke-who')}catch(e){}}
 function good(k){return /^https:\/\/script\.google\.com\/.+\/exec$/.test(U[k])}
-function enter(k){if(!good(k)){$('msg').textContent='아직 '+N[k]+'용 주소가 연결되지 않았습니다. 담당교사에게 알려 주세요.';return}save(k);location.href=U[k]}
+function enter(k){if(!good(k)){$('msg').textContent='아직 주소가 연결되지 않았습니다. 담당교사에게 알려 주세요.';return}save(k);location.href=U[k]}
 document.querySelectorAll('[data-k]').forEach(function(b){b.onclick=function(){enter(b.dataset.k)}});
 $('change').onclick=function(){clearTimeout(timer);save('');$('go').hidden=true;$('pick').hidden=false};
 /* 한 번 고르면 다음부터 바로 들어갑니다. 뒤로 돌아왔을 때는 멈춰서 다시 고를 수 있습니다 */
 addEventListener('pageshow',function(e){var k='';try{k=localStorage.getItem('hamkke-who')}catch(x){}
  var nav=performance.getEntriesByType('navigation')[0],back=e.persisted||(nav&&nav.type==='back_forward');
  clearTimeout(timer);if(back||!U[k]||!good(k)){$('go').hidden=true;$('pick').hidden=false;return}
- $('gotext').textContent=N[k]+' 화면을 여는 중입니다.';$('pick').hidden=true;$('go').hidden=false;timer=setTimeout(function(){enter(k)},1500)});
+ $('gotext').textContent='책모임을 여는 중입니다.';$('pick').hidden=true;$('go').hidden=false;timer=setTimeout(function(){enter(k)},1500)});
 </script>
 </body></html>
